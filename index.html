@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doninha Pets | Banho e Tosa em Caxias do Sul</title>
+  <meta name="description" content="A referência em banho e tosa em Caxias do Sul. Tosa estética, tosa higiênica e atendimento veterinário. Equipe especializada, ambiente limpo e seguro. Agende pelo WhatsApp!" />
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Doninha Pets",
+    "description": "Banho, tosa e atendimento veterinário em Caxias do Sul. Equipe especializada e ambiente seguro para o bem estar do seu pet.",
+    "url": "",
+    "telephone": "+5554991309212",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Barão do Amazonas, 3460",
+      "addressLocality": "Caxias do Sul",
+      "addressRegion": "RS",
+      "postalCode": "95055-170",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "13:00", "closes": "18:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/doninhapets/"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rosa:        #E8A0B4;
+      --rosa-escuro: #C4607E;
+      --marrom:      #3D2B1F;
+      --marrom-claro:#7A5C4A;
+      --creme:       #FDF5F0;
+      --creme-escuro:#F5E6DC;
+      --branco:      #FFFFFF;
+      --texto:       #2C1810;
+      --texto-leve:  #7A5C4A;
+      --wpp:         #25D366;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--creme); color: var(--texto); overflow-x: hidden; }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--marrom);
+      color: var(--rosa);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .topbar span { color: var(--creme); }
+    .topbar strong { color: var(--rosa); }
+
+    /* NAVBAR */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253,245,240,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--creme-escuro);
+      padding: 14px 5%;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { height: 52px; width: auto; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--marrom-claro); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--rosa-escuro); }
+    .btn-wpp-nav {
+      background: var(--wpp); color: white; text-decoration: none;
+      padding: 10px 20px; border-radius: 50px; font-size: 14px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-wpp-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+    .btn-wpp-nav svg { width: 18px; height: 18px; fill: white; }
+
+    /* HERO */
+    .hero {
+      min-height: 92vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 60px 5%; gap: 50px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -120px; right: -120px;
+      width: 550px; height: 550px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,160,180,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--rosa-escuro);
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--marrom);
+      margin-bottom: 20px;
+    }
+    .hero h2 em { font-style: italic; color: var(--rosa-escuro); }
+    .hero-sub { font-size: 17px; line-height: 1.7; color: var(--texto-leve); max-width: 480px; margin-bottom: 36px; }
+    .hero-sub strong { color: var(--marrom); }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      background: var(--rosa-escuro); color: white; text-decoration: none;
+      padding: 14px 28px; border-radius: 50px; font-size: 15px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      transition: all 0.25s; box-shadow: 0 4px 18px rgba(196,96,126,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(196,96,126,0.45); }
+    .btn-secondary {
+      border: 2px solid var(--marrom); color: var(--marrom); text-decoration: none;
+      padding: 13px 26px; border-radius: 50px; font-size: 15px; font-weight: 600;
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover { background: var(--marrom); color: var(--creme); }
+
+    .hero-visual { position: relative; z-index: 1; }
+    .hero-image-wrap {
+      border-radius: 40px 40px 40px 8px; overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-badge-float {
+      position: absolute; bottom: 24px; left: -20px;
+      background: white; border-radius: 16px; padding: 12px 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .badge-icon { font-size: 28px; }
+    .badge-text strong { display: block; font-size: 16px; color: var(--marrom); }
+    .badge-text span { font-size: 12px; color: var(--texto-leve); }
+
+    /* TEXTO SEO */
+    .seo-texto {
+      padding: 50px 5% 0;
+      background: var(--creme);
+    }
+    .seo-texto p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--texto-leve);
+      text-align: center;
+    }
+    .seo-texto p strong { color: var(--marrom); }
+
+    /* DIFERENCIAIS */
+    .diferenciais {
+      padding: 80px 5%;
+      background: var(--marrom);
+      position: relative; overflow: hidden;
+    }
+    .diferenciais::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(232,160,180,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rosa); margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.2; color: var(--creme); margin-bottom: 50px; }
+    .section-title em { font-style: italic; color: var(--rosa); }
+    .diferenciais-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .card-dif {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(232,160,180,0.2);
+      border-radius: 20px; padding: 28px; transition: all 0.3s;
+    }
+    .card-dif:hover { background: rgba(232,160,180,0.1); border-color: rgba(232,160,180,0.5); transform: translateY(-4px); }
+    .card-dif-icon { font-size: 32px; margin-bottom: 14px; }
+    .card-dif h3 { font-size: 17px; font-weight: 700; color: var(--creme); margin-bottom: 8px; }
+    .card-dif p { font-size: 14px; color: rgba(253,245,240,0.65); line-height: 1.6; }
+
+    /* SERVIÇOS */
+    .servicos { padding: 80px 5%; background: var(--creme); }
+    .servicos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+    .card-servico {
+      background: white; border-radius: 20px; padding: 32px 24px;
+      text-align: center; border: 2px solid var(--creme-escuro); transition: all 0.3s;
+    }
+    .card-servico:hover { border-color: var(--rosa); transform: translateY(-6px); box-shadow: 0 12px 40px rgba(232,160,180,0.25); }
+    .card-servico-icon { font-size: 40px; margin-bottom: 14px; display: block; }
+    .card-servico h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--marrom); margin-bottom: 8px; }
+    .card-servico p { font-size: 14px; color: var(--texto-leve); line-height: 1.5; }
+
+    /* GALERIA */
+    .galeria { padding: 80px 5%; background: var(--creme-escuro); }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .galeria-item {
+      border-radius: 16px; overflow: hidden;
+      aspect-ratio: 1/1;
+      cursor: pointer;
+    }
+    .galeria-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+    .galeria-item:hover img { transform: scale(1.05); }
+
+    /* AVALIAÇÕES */
+    .avaliacoes { padding: 80px 5%; background: var(--creme); }
+    .avaliacoes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+    .card-av {
+      background: white; border-radius: 20px; padding: 26px;
+      position: relative; transition: all 0.3s;
+    }
+    .card-av:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .card-av-stars { color: #F4B942; font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+    .card-av-text { font-size: 15px; line-height: 1.65; color: var(--texto); margin-bottom: 18px; font-style: italic; }
+    .card-av-text::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 28px; color: var(--rosa); line-height: 0; vertical-align: -8px; margin-right: 4px; }
+    .card-av-autor { display: flex; align-items: center; gap: 10px; }
+    .av-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--rosa); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: white; flex-shrink: 0; }
+    .av-nome strong { display: block; font-size: 14px; color: var(--marrom); }
+    .av-nome span { font-size: 12px; color: var(--texto-leve); }
+    .google-badge { position: absolute; top: 20px; right: 20px; background: #F8F9FA; border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 600; color: #5F6368; }
+
+    /* LOCALIZAÇÃO */
+    .localizacao { padding: 80px 5%; background: var(--creme-escuro); }
+    .local-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-top: 20px; }
+    .horarios-table { width: 100%; border-collapse: collapse; }
+    .horarios-table tr { border-bottom: 1px solid var(--creme-escuro); }
+    .horarios-table td { padding: 12px 0; font-size: 15px; }
+    .horarios-table td:first-child { color: var(--texto-leve); font-weight: 500; text-transform: capitalize; }
+    .horarios-table td:last-child { text-align: right; font-weight: 600; color: var(--marrom); }
+    .horarios-table .fechado td:last-child { color: var(--rosa-escuro); font-weight: 600; }
+    .mapa-wrap { border-radius: 20px; overflow: hidden; border: 3px solid var(--creme-escuro); }
+    .mapa-wrap iframe { display: block; width: 100%; height: 320px; border: none; }
+    .endereco-card { background: var(--marrom); border-radius: 16px; padding: 20px 22px; margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; }
+    .endereco-card span { font-size: 22px; }
+    .endereco-card p { color: var(--creme); font-size: 14px; line-height: 1.6; }
+    .endereco-card strong { color: var(--rosa); font-size: 15px; }
+
+    /* CTA FINAL */
+    .cta-final {
+      padding: 90px 5%; background: var(--rosa-escuro);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-final::before { content: '🐾'; position: absolute; top: 20px; left: 5%; font-size: 80px; opacity: 0.1; }
+    .cta-final::after { content: '🐾'; position: absolute; bottom: 20px; right: 5%; font-size: 80px; opacity: 0.1; transform: rotate(30deg); }
+    .cta-final h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); color: white; line-height: 1.2; max-width: 640px; margin: 0 auto 16px; }
+    .cta-final h2 em { font-style: italic; color: rgba(255,255,255,0.75); }
+    .cta-final p { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 36px; }
+    .btn-cta-wpp {
+      background: white; color: var(--rosa-escuro); text-decoration: none;
+      padding: 16px 36px; border-radius: 50px; font-size: 16px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: all 0.25s; box-shadow: 0 6px 30px rgba(0,0,0,0.2);
+    }
+    .btn-cta-wpp:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+    .btn-cta-wpp svg { width: 22px; height: 22px; fill: var(--wpp); }
+
+    /* FOOTER */
+    footer { background: var(--marrom); padding: 50px 5% 30px; color: rgba(253,245,240,0.6); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-logo img { height: 60px; filter: brightness(0) invert(1); opacity: 0.85; margin-bottom: 14px; }
+    .footer-logo p { font-size: 13px; line-height: 1.6; }
+    footer h4 { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rosa); margin-bottom: 14px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-links a { color: rgba(253,245,240,0.6); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--creme); }
+    .footer-contact li { display: flex; gap: 8px; font-size: 14px; margin-bottom: 8px; align-items: flex-start; }
+    .footer-contact li span:first-child { font-size: 16px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(232,160,180,0.15); padding-top: 24px; text-align: center; font-size: 13px; }
+    .footer-bottom a { color: var(--rosa); text-decoration: none; }
+
+    /* WPP FLUTUANTE */
+    .wpp-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      background: var(--wpp); width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.5); text-decoration: none;
+      transition: transform 0.3s; animation: pulse-wpp 2s infinite;
+    }
+    .wpp-float:hover { transform: scale(1.12); animation: none; }
+    .wpp-float svg { width: 30px; height: 30px; fill: white; }
+    @keyframes pulse-wpp {
+      0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 36px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.15); }
+    }
+
+    /* ANIMAÇÕES */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 40px 5% 20px; }
+      .hero-visual { order: -1; max-height: 360px; }
+      .hero-image-wrap { border-radius: 24px; aspect-ratio: 4/3; }
+      .hero-badge-float { left: 10px; bottom: 10px; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .local-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SVG WPP reutilizável -->
+<svg style="display:none">
+  <symbol id="ico-wpp" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <strong>🐾 Doninha Pets</strong> <span>·</span> <strong>Caxias do Sul</strong>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Doninha Pets" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+  </ul>
+  <a href="https://wa.me/5554991309212?text=Ol%C3%A1%2C+vim+do+site!+Quero+conhecer+mais+sobre+a+Doninha+Pets." target="_blank" class="btn-wpp-nav">
+    <svg><use href="#ico-wpp"/></svg>
+    Agendar agora
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-up">
+    <h1>Banho e Tosa em Caxias do Sul</h1>
+    <h2>Onde seu pet volta<br/><em>mais limpo</em> e mais feliz.</h2>
+    <p class="hero-sub">
+      Quem precisa de banho e tosa em Caxias do Sul encontra a <strong>Doninha Pets</strong>. Tosa estética, tosa higiênica e atendimento veterinário em um ambiente novo, limpo e seguro.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5554991309212?text=Ol%C3%A1%2C+vim+do+site!+Quero+conhecer+mais+sobre+a+Doninha+Pets." target="_blank" class="btn-primary">
+        <svg width="18" height="18"><use href="#ico-wpp"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <a href="#avaliacoes" class="btn-secondary">Ver avaliações</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-up" style="transition-delay:0.15s;">
+    <div class="hero-image-wrap">
+      <img src="hero.jpg" alt="Tosador da Doninha Pets com Golden Retriever após banho e tosa em Caxias do Sul" />
+    </div>
+    <div class="hero-badge-float">
+      <span class="badge-icon">🏆</span>
+      <div class="badge-text">
+        <strong>A referência</strong>
+        <span>em banho e tosa em Caxias do Sul</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEXTO SEO -->
+<div class="seo-texto">
+  <p>
+    A <strong>Doninha Pets</strong> é a referência em <strong>banho e tosa em Caxias do Sul</strong>. Oferecemos <strong>tosa higiênica</strong>, <strong>tosa estética</strong> e <strong>atendimento veterinário</strong> em um espaço pensado para o conforto e o bem estar do seu animal. Nossa equipe é treinada e apaixonada pelo que faz, e isso aparece no resultado.
+  </p>
+</div>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais" id="diferenciais">
+  <div class="section-label">Por que escolher</div>
+  <h2 class="section-title">O que nossos clientes destacam<br/><em>do nosso banho e tosa</em></h2>
+  <div class="diferenciais-grid">
+    <div class="card-dif fade-up">
+      <div class="card-dif-icon">🐕</div>
+      <h3>Equipe que ama animais</h3>
+      <p>"Pessoal muito cuidadoso e responsável com seu pet", isso aparece nas avaliações porque é real.</p>
+    </div>
+    <div class="card-dif fade-up" style="transition-delay:0.1s">
+      <div class="card-dif-icon">✨</div>
+      <h3>Seu pet volta transformado</h3>
+      <p>O lugar onde o pet "voltou mais limpo e feliz", nas palavras dos próprios tutores.</p>
+    </div>
+    <div class="card-dif fade-up" style="transition-delay:0.2s">
+      <div class="card-dif-icon">🏠</div>
+      <h3>Ambiente novo e seguro</h3>
+      <p>Espaço limpo, organizado e pensado para que seu animal se sinta confortável e em casa.</p>
+    </div>
+    <div class="card-dif fade-up" style="transition-delay:0.3s">
+      <div class="card-dif-icon">🩺</div>
+      <h3>Veterinário no local</h3>
+      <p>Atendimento veterinário integrado para acompanhar a saúde do seu pet com comodidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="section-label">O que oferecemos</div>
+  <h2 class="section-title" style="color:var(--marrom);">Serviços <em style="color:var(--rosa-escuro);">confirmados</em></h2>
+  <div class="servicos-grid">
+    <div class="card-servico fade-up">
+      <span class="card-servico-icon">🛁</span>
+      <h3>Banho</h3>
+      <p>Higienização completa com produtos de qualidade, secagem e escovação.</p>
+    </div>
+    <div class="card-servico fade-up" style="transition-delay:0.1s">
+      <span class="card-servico-icon">✂️</span>
+      <h3>Tosa Higiênica</h3>
+      <p>Tosa das áreas sensíveis para conforto e higiene do seu pet no dia a dia.</p>
+    </div>
+    <div class="card-servico fade-up" style="transition-delay:0.2s">
+      <span class="card-servico-icon">🐩</span>
+      <h3>Tosa Estética</h3>
+      <p>Modelagem completa do pelame para deixar seu pet bonito e confortável.</p>
+    </div>
+    <div class="card-servico fade-up" style="transition-delay:0.3s">
+      <span class="card-servico-icon">🩺</span>
+      <h3>Atendimento Veterinário</h3>
+      <p>Consultas veterinárias no local para cuidar da saúde do seu melhor amigo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="galeria" id="galeria">
+  <div class="section-label">Nosso trabalho</div>
+  <h2 class="section-title" style="color:var(--marrom);">Pets que passaram pelo <em style="color:var(--rosa-escuro);">banho e tosa da Doninha</em></h2>
+  <div class="galeria-grid">
+    <div class="galeria-item fade-up">
+      <img src="galeria-1.jpg" alt="Maltês com tosa estética e bandana na Doninha Pets em Caxias do Sul" />
+    </div>
+    <div class="galeria-item fade-up" style="transition-delay:0.05s">
+      <img src="galeria-2.jpg" alt="Spitz Alemão branco com tosa e bandana colorida na Doninha Pets" />
+    </div>
+    <div class="galeria-item fade-up" style="transition-delay:0.1s">
+      <img src="galeria-3.jpg" alt="Shih Tzu com tosa estética na Doninha Pets em Caxias do Sul" />
+    </div>
+    <div class="galeria-item fade-up" style="transition-delay:0.15s">
+      <img src="galeria-4.jpg" alt="Lulu da Pomerânia preto com bandana após tosa na Doninha Pets" />
+    </div>
+    <div class="galeria-item fade-up" style="transition-delay:0.2s">
+      <img src="galeria-5.jpg" alt="Golden Retriever com bandana após banho e tosa na Doninha Pets" />
+    </div>
+    <div class="galeria-item fade-up" style="transition-delay:0.25s">
+      <img src="galeria-6.jpg" alt="Collie com tosa na Doninha Pets em Caxias do Sul" />
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="avaliacoes" id="avaliacoes">
+  <div class="section-label">O que dizem sobre nós</div>
+  <h2 class="section-title" style="color:var(--marrom);">Avaliações <em style="color:var(--rosa-escuro);">reais</em> dos nossos clientes</h2>
+  <div class="avaliacoes-grid">
+    <div class="card-av fade-up">
+      <div class="google-badge">Google</div>
+      <div class="card-av-stars">★★★★★</div>
+      <p class="card-av-text">Muito bom atendimento... pessoal muito cuidadoso e responsável com seu pet. Super indico. Gostei.</p>
+      <div class="card-av-autor">
+        <div class="av-avatar">D</div>
+        <div class="av-nome">
+          <strong>Douglas Sivinski Nunes</strong>
+        </div>
+      </div>
+    </div>
+    <div class="card-av fade-up" style="transition-delay:0.1s">
+      <div class="google-badge">Google</div>
+      <div class="card-av-stars">★★★★★</div>
+      <p class="card-av-text">Levei meu Pet (golden) sem dúvida o lugar que ele voltou mais limpo e feliz. Super indico. Pontuais, competentes e comprometidos.</p>
+      <div class="card-av-autor">
+        <div class="av-avatar">F</div>
+        <div class="av-nome">
+          <strong>Francis Eduardo Cerutti Venturin</strong>
+        </div>
+      </div>
+    </div>
+    <div class="card-av fade-up" style="transition-delay:0.2s">
+      <div class="google-badge">Google</div>
+      <div class="card-av-stars">★★★★★</div>
+      <p class="card-av-text">Equipe super atenciosos com nossos pets, parabéns.</p>
+      <div class="card-av-autor">
+        <div class="av-avatar">M</div>
+        <div class="av-nome">
+          <strong>Marlene Guimarães</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="localizacao" id="localizacao">
+  <div class="section-label">Onde estamos</div>
+  <h2 class="section-title" style="color:var(--marrom);">Venha nos <em style="color:var(--rosa-escuro);">visitar</em></h2>
+  <div class="local-grid">
+    <div>
+      <table class="horarios-table">
+        <tbody>
+          <tr><td>Segunda-feira</td><td>13:00 – 18:30</td></tr>
+          <tr><td>Terça-feira</td><td>09:00–12:00 · 13:00–18:30</td></tr>
+          <tr><td>Quarta-feira</td><td>09:00–12:00 · 13:00–18:30</td></tr>
+          <tr><td>Quinta-feira</td><td>09:00–12:00 · 13:00–18:30</td></tr>
+          <tr><td>Sexta-feira</td><td>09:00–12:00 · 13:00–18:30</td></tr>
+          <tr><td>Sábado</td><td>08:00 – 12:00</td></tr>
+          <tr class="fechado"><td>Domingo</td><td>Fechado</td></tr>
+        </tbody>
+      </table>
+      <div class="endereco-card">
+        <span>📍</span>
+        <div>
+          <p><strong>R. Barão do Amazonas, 3460</strong></p>
+          <p>Diamantino · Caxias do Sul – RS · CEP 95055-170</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="mapa-wrap">
+        <iframe
+          src="https://www.google.com/maps?q=R.+Bar%C3%A3o+do+Amazonas%2C+3460+Caxias+do+Sul+RS&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Localização da Doninha Pets em Caxias do Sul">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Quem precisa de banho e tosa em Caxias do Sul <em>encontra a Doninha Pets</em></h2>
+  <p>Agende agora pelo WhatsApp, rápido e sem burocracia.</p>
+  <a href="https://wa.me/5554991309212?text=Ol%C3%A1%2C+vim+do+site!+Quero+conhecer+mais+sobre+a+Doninha+Pets." target="_blank" class="btn-cta-wpp">
+    <svg width="22" height="22"><use href="#ico-wpp"/></svg>
+    Agendar agora pelo WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-logo">
+      <img src="logo.png" alt="Doninha Pets" />
+      <p>Banho, tosa e veterinário em Caxias do Sul. Cuidando do seu pet com carinho, respeito e profissionalismo.</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul class="footer-links">
+        <li><a href="#diferenciais">Nossos diferenciais</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#localizacao">Como chegar</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul class="footer-links footer-contact">
+        <li><span>📞</span><span>(54) 99130-9212</span></li>
+        <li><span>📍</span><span>R. Barão do Amazonas, 3460 · Diamantino · Caxias do Sul, RS</span></li>
+        <li><span>📸</span><a href="https://www.instagram.com/doninhapets/" target="_blank">@doninhapets</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Doninha Pets · Todos os direitos reservados · <a href="https://wa.me/5554991309212?text=Ol%C3%A1%2C+vim+do+site!+Quero+conhecer+mais+sobre+a+Doninha+Pets." target="_blank">Agendar pelo WhatsApp</a></p>
+  </div>
+</footer>
+
+<!-- WPP FLUTUANTE -->
+<a href="https://wa.me/5554991309212?text=Ol%C3%A1%2C+vim+do+site!+Quero+conhecer+mais+sobre+a+Doninha+Pets." target="_blank" class="wpp-float" title="Fale pelo WhatsApp">
+  <svg><use href="#ico-wpp"/></svg>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
